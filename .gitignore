@@ -1,0 +1,23 @@
+# Build artifacts
+*.o
+*.exe
+*.obj
+*.pdb
+
+# Test binaries
+tests/test_sds
+tests/test_dict
+tests/test_resp
+tests/test_sds.exe
+tests/test_dict.exe
+tests/test_resp.exe
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

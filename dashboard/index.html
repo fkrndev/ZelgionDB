@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZelgionDB — Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="sidebar">
+  <div class="logo">
+    <span class="logo-icon">Z</span>
+    <span class="logo-text">ZelgionDB</span>
+  </div>
+  <nav>
+    <a href="#" class="nav-item active" data-view="overview">Overview</a>
+    <a href="#" class="nav-item" data-view="keys">Keys</a>
+    <a href="#" class="nav-item" data-view="queue">Queues</a>
+    <a href="#" class="nav-item" data-view="pubsub">Pub/Sub</a>
+  </nav>
+  <div class="sidebar-footer">v0.1.0</div>
+</div>
+
+<div class="main">
+  <!-- Overview -->
+  <div id="view-overview" class="view active">
+    <h1>Overview</h1>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Keys</div>
+        <div class="stat-value" id="stat-keys">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Commands</div>
+        <div class="stat-value" id="stat-commands">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Connections</div>
+        <div class="stat-value" id="stat-connections">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Status</div>
+        <div class="stat-value status-ok">Running</div>
+      </div>
+    </div>
+    <div class="chart-container">
+      <h2>Commands/sec</h2>
+      <canvas id="chart" width="600" height="200"></canvas>
+    </div>
+  </div>
+
+  <!-- Keys -->
+  <div id="view-keys" class="view">
+    <h1>Keys <button class="btn" id="refresh-keys">Refresh</button></h1>
+    <input type="text" id="key-search" placeholder="Search keys..." class="search-input">
+    <div id="keys-list" class="keys-list">Loading...</div>
+    <div id="key-detail" class="key-detail" style="display:none;">
+      <h2>Key Detail <button class="btn btn-danger" id="delete-key">Delete</button></h2>
+      <div id="key-detail-content"></div>
+    </div>
+  </div>
+
+  <!-- Queue -->
+  <div id="view-queue" class="view">
+    <h1>Job Queues <button class="btn" id="refresh-queues">Refresh</button></h1>
+    <div class="queue-info">
+      <p>Queue commands available via RESP protocol:</p>
+      <pre>ENQUEUE queue_name payload
+DEQUEUE queue_name
+ACK queue_name job_id
+FAIL queue_name job_id</pre>
+    </div>
+    <h2>Active Queues</h2>
+    <div id="queues-list" class="keys-list">No queues</div>
+  </div>
+
+  <!-- Pub/Sub -->
+  <div id="view-pubsub" class="view">
+    <h1>Pub/Sub <button class="btn" id="refresh-channels">Refresh</button></h1>
+    <div class="pubsub-info">
+      <p>Publish/Subscribe commands:</p>
+      <pre>SUBSCRIBE channel_name
+PUBLISH channel_name message</pre>
+    </div>
+    <h2>Active Channels</h2>
+    <div id="channels-list" class="keys-list">No channels</div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

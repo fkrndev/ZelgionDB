@@ -1,0 +1,17 @@
+*3
+$3
+SET
+$7
+persist
+$4
+data
+*2
+$4
+INCR
+$5
+count
+*2
+$4
+INCR
+$5
+count
